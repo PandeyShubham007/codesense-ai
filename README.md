@@ -1,5 +1,10 @@
 # CodeSense AI
 
+[![CI](https://github.com/PandeyShubham007/codesense-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/PandeyShubham007/codesense-ai/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
+[![Tests](https://img.shields.io/badge/tests-61%20passing-brightgreen)](./backend/tests)
+
 A mini AI teammate for developers — analyze GitHub repos, chat with a codebase
 using RAG, get instant code explanations, catch code smells / security
 issues, auto-generate documentation, and fix bugs — with accounts, saved
@@ -7,6 +12,23 @@ history, and a one-command Docker setup.
 
 Built as a demonstration of an AI-powered software engineering assistant:
 **AI · RAG · Auth · Persistence · System Design · Backend · DevOps**.
+
+> **Try it without any setup cost:** the app runs fully in "mock mode" with
+> zero API key — every feature (repo cloning, RAG retrieval, dashboards,
+> health scoring) works end-to-end; only the final LLM-generated text is a
+> labeled placeholder until you add an `ANTHROPIC_API_KEY`. See
+> [Running it](#running-it) below.
+
+## Table of contents
+
+- [What it does](#what-it-does)
+- [Why it's a real system, not a toy wrapper around one API call](#why-its-a-real-system-not-a-toy-wrapper-around-one-api-call)
+- [Architecture](#architecture)
+- [Running it](#running-it)
+- [Running the tests](#running-the-tests)
+- [Using Qdrant instead of the in-memory vector store](#using-qdrant-instead-of-the-in-memory-vector-store)
+- [Project structure](#project-structure)
+- [Notes on scope](#notes-on-scope)
 
 ## What it does
 
@@ -179,7 +201,7 @@ codesense-ai/
 ├── docker-compose.yml          # Postgres + Qdrant + backend + frontend, one command
 ├── backend/
 │   ├── Dockerfile
-│   ├── tests/                      # Vitest + Supertest (45 tests)
+│   ├── tests/                      # Vitest + Supertest (61 tests)
 │   ├── test-support/                # mock Qdrant server used for local dev testing
 │   └── src/
 │       ├── server.js               # entry point: listens + inits DB
@@ -226,3 +248,7 @@ honestly documented.
 GitHub OAuth App and create an account on a hosting provider (Render,
 Railway, Fly.io, etc.) — steps only you can complete. Ask and this can be
 built/guided next.
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
